@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib
 import os
+import tempfile
 from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from datetime import date, timedelta
@@ -113,6 +114,12 @@ def prepare_database() -> None:
         schema.add_starting_data(conn)
 
 
+def table_counts() -> dict[str, int]:
+    """The number of rows in every product table of the current database."""
+    with closing(db.connect()) as conn:
+        return {table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] for table in schema.TABLES}
+
+
 # Flow steps ----------------------------------------------------------------------------------------------------------
 
 
@@ -182,3 +189,9 @@ def run_demo_flow(path: Path | str, training_date: str) -> dict:
         for user_id, result in results.items():
             result["leaderboard"] = feature("weekly_leaderboard")(user_id, monday)
     return {"week_start": monday, "profiles": results, "features": feature_status()}
+
+
+def run_temporary_demo(folder: Path | str, training_date: str) -> dict:
+    """Run the demo flow in a temporary folder inside ``folder`` and delete it afterwards, also after an error."""
+    with tempfile.TemporaryDirectory(prefix="demo-", dir=folder) as temporary:
+        return run_demo_flow(Path(temporary) / "demo.db", training_date)

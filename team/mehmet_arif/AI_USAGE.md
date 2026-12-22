@@ -91,3 +91,48 @@ Claude Code:
 - I approved the plan.
 - I limited the scope to my own task.
 - I went through the flow, the temporary parts and the "all or nothing" rule with Claude chat.
+
+## Step 3: Database & Integration screen (2026-12-22)
+
+### What I asked
+
+1. Show the database status with row counts, the status of every team feature and a button that runs the demo flow in a
+   temporary database. Keep the assignment details. The app must stay open after an error, a double tap must not start
+   two demos, and text must fit on a narrow phone with large text. Plan first, code after my approval.
+2. While the code was being written, I asked to move the demo flow to the top, with the result directly under the
+   button, so that the presenter sees it without scrolling.
+
+### What the AI produced
+
+Claude Code:
+
+- `screen.py`, `test_screen.py`, two small functions in `integration.py` with tests, and the updates to `EXPLAINED.md`,
+  `README.md` and this file.
+
+Claude chat:
+
+- Prepared the prompt, and reviewed the plan and the screen code.
+- Suggested moving the demo section to the top. I approved it.
+
+### Why this design
+
+- The screen prepares the tables when it opens, so the start of the app is not slowed down.
+- The demo runs in a temporary folder inside the app's private storage, and the folder is always deleted.
+- The demo is short and does not run in the background, because the flow selects its database file for the whole app.
+- Each status is a word. Color only supports it.
+
+### Checks the AI ran
+
+Claude Code:
+
+- It ran all tests after each part.
+- A test showed that the button was not fully visible on a small phone with very large text. The description was moved
+  under the button to fix this.
+- It ran the desktop app with temporary data and looked at pictures of the screen in two sizes.
+- It broke four rules of the screen in memory, such as the double-tap lock. The tests failed each time, as they should.
+- The screen was not tested on an Android phone.
+
+### What I checked or changed myself
+
+- I approved the plan.
+- I opened the app on my computer, ran the demo myself and checked the result on the screen.

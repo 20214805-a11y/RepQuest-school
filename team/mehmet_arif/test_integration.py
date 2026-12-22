@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from repquest import db
-from team.mehmet_arif import integration, temporary_features
+from team.mehmet_arif import integration, schema, temporary_features
 
 DENIZ, ECE = "demo_deniz", "demo_ece"
 SUNDAY_BEFORE, MONDAY, SUNDAY, MONDAY_AFTER = "2026-12-20", "2026-12-21", "2026-12-27", "2026-12-28"
@@ -188,6 +188,30 @@ class IntegrationTest(FlowTestCase):
         with self.assertRaises(FileExistsError):
             integration.run_demo_flow(self.folder / "school.db", MONDAY)
         self.assertEqual(self.rows("SELECT * FROM workouts"), before)
+
+    def test_table_counts_follow_the_saved_rows(self):
+        counts = integration.table_counts()
+        self.assertEqual(list(counts), list(schema.TABLES))
+        self.assertEqual({table: count for table, count in counts.items() if count},
+                         {"profiles": 2, "exercises": 3, "exercise_secondary_muscles": 4, "workout_templates": 1,
+                          "template_exercises": 3})
+        self.finish()
+        counts = integration.table_counts()
+        self.assertEqual((counts["workouts"], counts["workout_sets"]), (1, 9))
+
+    def test_temporary_demo_leaves_no_files(self):
+        before = sorted(self.folder.iterdir())
+        result = integration.run_temporary_demo(self.folder, MONDAY)
+        self.assertEqual([profile["xp"] > 0 for profile in result["profiles"].values()], [True, True])
+        self.assertEqual(sorted(self.folder.iterdir()), before)
+        self.assertEqual(self.rows("SELECT * FROM workouts"), [])
+
+    def test_failed_temporary_demo_leaves_no_files(self):
+        before = sorted(self.folder.iterdir())
+        with mock.patch.object(integration, "complete_workout", side_effect=RuntimeError("demo problem")):
+            with self.assertRaisesRegex(RuntimeError, "demo problem"):
+                integration.run_temporary_demo(self.folder, MONDAY)
+        self.assertEqual(sorted(self.folder.iterdir()), before)
 
     def test_use_database_restores_the_setting(self):
         for previous in ({}, {db.DB_PATH_ENV: "before.db"}):

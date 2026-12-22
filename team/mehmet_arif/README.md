@@ -11,12 +11,13 @@ Design the SQLite tables and connect every team feature into one working app.
 | File | Purpose |
 |---|---|
 | `assignment.py` | Feature name, your name and the texts your placeholder screen shows. |
-| `screen.py` | Your Kivy screen, `DatabaseIntegrationScreen`. Override `build_body` to replace the placeholder. |
+| `screen.py` | The screen: demo flow, database status, team feature status and assignment. |
 | `schema.py` | The product tables, their relations and the starting data. |
 | `test_schema.py` | Tests for the tables: setup, repeated setup, and rejected invalid or duplicate rows. |
 | `integration.py` | Connects the team features into one flow and reports which ones are ready. |
 | `temporary_features.py` | Temporary stand-ins for features that are not ready. Not finished feature work. |
 | `test_integration.py` | Detail tests for the flow and the stand-ins. |
+| `test_screen.py` | Tests for the screen. They need a desktop window. |
 | `test_end_to_end.py` | The acceptance test: both demo profiles, from level test to weekly leaderboard. |
 | `EXPLAINED.md` | The database in plain words, for presenting. |
 | `AI_USAGE.md` | What AI was used for and how it was checked. |

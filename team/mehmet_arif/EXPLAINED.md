@@ -100,8 +100,22 @@ When an owner's function is ready, the flow uses it automatically and the stand-
 These features have no stand-in and are reported as "not ready": game level, avatar, streak, exercise list and
 exercise search.
 
-The demo flow always uses a new, separate database file, so it cannot change saved data. The app does not show the flow
-yet.
+The demo flow always uses a new, separate database file, so it cannot change saved data.
+
+## The screen
+
+Open **Training**, then **Database & Integration**. From top to bottom:
+
+1. **Demo flow.** Tap **Run demo flow**. The result appears directly under the button: each person's workout and XP, and
+   the weekly leaderboard. The demo uses its own temporary database, which is deleted at the end.
+2. **Database.** Shows that the database is ready, and how many rows each of the 11 tables has. The numbers are read
+   again each time the screen opens. They do not change after the demo, because the demo uses a separate file.
+3. **Team features.** Every feature with its owner and one of three words: "ready" (the owner's code is used),
+   "temporary" (a stand-in is used) or "not ready" (nothing is there yet).
+4. **Assignment.** What this part of the project had to deliver.
+
+The tables are created when this screen is opened for the first time. If something fails, the screen shows a short error
+message and the app stays open.
 
 ## Two times in one workout
 
