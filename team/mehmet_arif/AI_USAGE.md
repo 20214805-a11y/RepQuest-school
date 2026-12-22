@@ -52,3 +52,42 @@ Claude chat:
 - I approved the plan before any code was written, and I allowed the file changes one by one.
 - I read `EXPLAINED.md`.
 - I worked through the rule "one workout gives XP once" with examples in Claude chat.
+
+## Step 2: integration flow (2026-12-22)
+
+### What I asked
+
+Connect the features from level test to weekly leaderboard, and keep the scope small: use a teammate's function when it
+is ready, otherwise the simplest temporary stand-in. Save a workout and its sets together, give XP once, and count weeks
+from Monday to Sunday. Do not build avatar, level rules, exercise search or streaks. Plan first, code after my approval.
+
+### What the AI produced
+
+Claude Code:
+
+- `integration.py`, `temporary_features.py`, `test_integration.py`, `test_end_to_end.py` and the updates to
+  `EXPLAINED.md`, `README.md` and this file.
+
+Claude chat:
+
+- Prepared the prompt, reviewed the plan and the code, and ran the tests separately.
+
+### Why this design
+
+- Stand-ins are in one file and have the same names and parameters as the owners' functions, so they are easy to replace.
+- The flow checks whether a function is ready without calling it, so the check cannot write data.
+- Errors of a ready function are shown. The flow does not switch back to the stand-in and hide them.
+- The demo flow refuses an existing database file, so demo workouts cannot mix with saved data.
+
+### Checks the AI ran
+
+Claude Code:
+
+- It ran `pytest` after the flow, after the acceptance test and after the documents.
+- It broke eight rules in memory, such as "XP once" and "Monday to Sunday". The tests failed each time, as they should.
+
+### What I checked or changed myself
+
+- I approved the plan.
+- I limited the scope to my own task.
+- I went through the flow, the temporary parts and the "all or nothing" rule with Claude chat.

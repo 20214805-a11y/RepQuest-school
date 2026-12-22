@@ -1,7 +1,7 @@
 # The database in plain words
 
-This guide is for someone who presents the project without writing code. It covers the tables. The complete flow from
-level test to leaderboard will be added when it is built.
+This guide is for someone who presents the project without writing code. It covers the tables and the flow that connects
+the team's features.
 
 ## The idea
 
@@ -63,6 +63,45 @@ The setup creates only what is missing. Running it again does not add duplicates
 - Links between tables, if a file is opened without the shared `db.connect()`. That function turns the checks on.
 
 The setup also does not change the columns of a table that already exists.
+
+## The flow
+
+| Step | What happens | Feature owner | Tables used |
+|---|---|---|---|
+| 1. Level test | The answers give a fitness level | Arda Tözün | `fitness_levels` |
+| 2. Plan | Each training day gets its exercises | Arda Tözün | `plan_exercises` |
+| 3. Finish a workout | The workout and its sets are saved together | Judith Ilunga | `workouts`, `workout_sets` |
+| 4. History | The person's finished workouts, newest first | Judith Ilunga | `workouts`, `workout_sets` |
+| 5. XP | The workout gives XP once | Duru Göktaş | `xp_awards` |
+| 6. Friends | Deniz asks, Ece accepts | Kelvin Chukwukelu | `friendships` |
+| 7. Leaderboard | XP from Monday to Sunday, only you and your friends | Kelvin Chukwukelu | `xp_awards`, `friendships` |
+
+Mehmet Arif Yörük connects the steps, and saves the level and plan.
+
+Example: Deniz and Ece both finish Workout A on Tuesday 2026-12-22. Each workout has 9 sets and gives 90 XP. Both see
+the same leaderboard for the week of Monday 2026-12-21: 90 XP each. Asking for XP again for the same workout gives 0.
+
+**Saved together** means all or nothing. If one set is wrong, the workout is not saved either, so history never shows
+half a workout.
+
+## Temporary parts
+
+On 2026-12-22 none of the teammates' features was ready. The flow therefore uses simple stand-ins from
+`temporary_features.py`. A stand-in is like a cardboard model: it holds the place so the whole can be tested, and it is
+not the finished feature.
+
+- The level test always answers "beginner". It has no rules.
+- The plan is Workout A on every training day. It is not personal.
+- Workout saving, history, friends and the leaderboard work in their simplest form.
+- XP is a fixed 10 per set.
+
+When an owner's function is ready, the flow uses it automatically and the stand-in can be deleted.
+
+These features have no stand-in and are reported as "not ready": game level, avatar, streak, exercise list and
+exercise search.
+
+The demo flow always uses a new, separate database file, so it cannot change saved data. The app does not show the flow
+yet.
 
 ## Two times in one workout
 
