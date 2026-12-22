@@ -12,8 +12,11 @@ Design the SQLite tables and connect every team feature into one working app.
 |---|---|
 | `assignment.py` | Feature name, your name and the texts your placeholder screen shows. |
 | `screen.py` | Your Kivy screen, `DatabaseIntegrationScreen`. Override `build_body` to replace the placeholder. |
-| `schema.py` | Starter functions for the product tables and relations. |
+| `schema.py` | The product tables, their relations and the starting data. |
+| `test_schema.py` | Tests for the tables: setup, repeated setup, and rejected invalid or duplicate rows. |
 | `test_end_to_end.py` | Your acceptance test. Remove the `skip` line and make it pass. |
+| `EXPLAINED.md` | The database in plain words, for presenting. |
+| `AI_USAGE.md` | What AI was used for and how it was checked. |
 | `README.md` | This file. |
 
 ## Expected behavior
